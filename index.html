@@ -1,7 +1,46 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="AURA: associa una carta fisica a un arcano e guardala prendere vita."><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)"><title>AURA · Il tuo mazzo</title><link rel="stylesheet" href="./style.css?v=rituale1">
-<body><main><header class="mast"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="31" height="31"><circle cx="16" cy="16" r="13"/><path d="M16 5.5V26.5M5.5 16h21M9 9l14 14m0-14L9 23"/><circle cx="16" cy="16" r="3.3"/></svg><h1>Aura</h1></div><span class="edition">Tarocchi in AR</span></header>
-<nav aria-label="Modalità"><button id="enroll" aria-pressed="true">1. Prepara il mazzo</button><button id="scan" aria-pressed="false">2. Fai una lettura</button></nav>
-<section class="desk">
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="AURA: associa una carta fisica a un arcano e guardala prendere vita."><meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)"><title>AURA · Il tuo mazzo</title><link rel="stylesheet" href="./style.css?v=atlante1">
+<body><main><header class="mast"><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="31" height="31"><circle cx="16" cy="16" r="13"/><path d="M16 5.5V26.5M5.5 16h21M9 9l14 14m0-14L9 23"/><circle cx="16" cy="16" r="3.3"/></svg><h1>Aura</h1></div><span class="edition">TAROCCHI IN AR</span></header>
+<nav id="tabs" aria-label="Navigazione di Aura">
+<button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
+<button type="button" data-tab="decks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="12" height="16" rx="2"/><path d="M15 5V3H4v15h3m4-5h4m-2-2v4"/></svg>Mazzi</button>
+<button type="button" data-tab="arcana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 12l-7 9-7-9zM3 12h18m-9-9v18"/></svg>Arcani</button>
+</nav>
+<section id="newHome" class="view">
+  <header class="view-intro"><p class="kicker">IL TUO SPAZIO RITUALE</p><h2 tabindex="-1">Una carta,<br> una soglia.</h2><p>Trasforma le tue carte. Poi scopri cosa raccontano insieme.</p></header>
+  <article class="aura-hero"><div><p class="kicker">01 / IL MAZZO</p><h3>Consacra<br>il tuo mazzo</h3><p>Qualunque carta può diventare un arcano.</p><button class="jade-cta" id="homeCreate">Crea un mazzo <span aria-hidden="true">→</span></button></div></article>
+  <section class="spread-shelf" aria-labelledby="shelfTitle"><header><div><p class="kicker">02 / LA LETTURA</p><h3 id="shelfTitle">Scegli una stesa</h3></div><div class="rail-controls"><button type="button" id="railBack" aria-label="Stese precedenti">‹</button><button type="button" id="railNext" aria-label="Stese successive">›</button></div></header>
+  <div id="spreadRail" class="spread-rail" aria-label="Stese disponibili"></div></section>
+</section>
+<section id="deckView" class="view" hidden>
+ <header class="view-intro compact"><p class="kicker">COLLEZIONE PERSONALE</p><h2 tabindex="-1">I tuoi mazzi</h2><p>Ogni mazzo custodisce i suoi legami, su questo dispositivo.</p></header>
+ <div id="deckList" class="deck-list"></div>
+ <button id="deckCreate" class="jade-cta" type="button">+ Nuovo mazzo</button>
+ <form id="deckForm" class="glass-panel" hidden autocomplete="off">
+  <h3>Crea un mazzo</h3><label for="deckName">Nome del mazzo</label><input id="deckName" required maxlength="42" placeholder="Es. Bestiario lunare">
+  <fieldset id="deckSymbols"><legend>Il suo simbolo</legend></fieldset>
+  <div class="view-actions"><button class="jade-cta" type="submit">Crea e consacra <span aria-hidden="true">→</span></button><button type="button" id="cancelDeck">Annulla</button></div>
+  <p id="deckError" role="status"></p>
+ </form>
+ <section id="deckDetail" class="glass-panel" hidden aria-labelledby="deckDetailTitle"><header class="detail-title"><span id="deckSeal" aria-hidden="true"></span><div><p class="kicker" id="deckDetailBadge"></p><h3 id="deckDetailTitle" tabindex="-1"></h3></div></header>
+ <div class="view-actions"><button id="deckRitual" class="jade-cta" type="button">Consacra le carte</button></div>
+ <p class="fine">Tocca un arcano per associare o sostituire la sua carta. Le associazioni delle versioni precedenti non hanno un’anteprima.</p>
+ <div id="deckGrid" class="deck-grid" aria-label="Associazioni del mazzo"></div></section>
+</section>
+<section id="arcView" class="view" hidden>
+ <header class="view-intro compact"><p class="kicker">ATLANTE SIMBOLICO</p><h2 tabindex="-1">Gli arcani</h2><p>Ventidue carte, più modi di leggerle.</p></header>
+ <div id="arcList" class="arc-list"></div>
+ <article id="arcDetail" class="glass-panel" hidden aria-labelledby="arcName">
+  <button type="button" id="backArc">← Tutti gli arcani</button>
+  <div id="largeArc" class="arc-portrait" aria-hidden="true"><span id="arcFigure"></span><small id="arcNumeral"></small></div>
+  <h3 id="arcName" tabindex="-1"></h3>
+  <div id="arcChoices"><fieldset><legend>Orientamento</legend><label><input type="radio" name="arcOrient" value="0" checked>Dritto</label><label><input type="radio" name="arcOrient" value="1">Rovesciato</label></fieldset>
+  <fieldset><legend>Ambito</legend><label><input type="radio" name="arcLens" value="0" checked>Amore</label><label><input type="radio" name="arcLens" value="1">Lavoro</label><label><input type="radio" name="arcLens" value="2">Personale</label></fieldset></div>
+  <div class="arc-copy" aria-live="polite"><p class="kicker" id="arcContext"></p><p id="arcText"></p></div>
+ </article>
+</section>
+<div id="sessionBar" hidden><button type="button" id="sessionBack">← Indietro</button><span id="sessionDeck"></span></div>
+<nav id="oldNav" aria-label="Modalità" hidden><button id="enroll" aria-pressed="true">1. Prepara il mazzo</button><button id="scan" aria-pressed="false">2. Fai una lettura</button></nav>
+<section class="desk" id="sessionDesk" hidden>
 <div class="block"><div class="head"><div><p class="eyebrow" id="step">Il tuo mazzo</p><h2 id="heading">Associa le carte</h2></div><output id="count"></output></div><p id="help">Scegli un arcano e inquadra una carta qualsiasi, dritta e ben illuminata. La stessa carta va usata sempre dal lato che hai registrato.</p>
 <div id="homeDeck">
 <button id="startRitual" class="invoke"><span>Consacra il tuo mazzo</span><span aria-hidden="true">✦</span></button>
@@ -12,7 +51,7 @@
 <progress id="ritualProgress" max="22" value="0" aria-label="Arcani associati"></progress>
 <ol id="ritualDeck" aria-hidden="true"></ol>
 <button id="pauseRitual" class="secondary">Continua più tardi</button></section>
-<section id="spreadPicker" hidden aria-labelledby="pickTitle"><h3 id="pickTitle">Scegli una stesa</h3><fieldset id="spreads"><legend class="sr">Stese disponibili</legend></fieldset>
+<section id="spreadPicker" hidden aria-labelledby="pickTitle"><h3 id="pickTitle">Scegli una stesa</h3><p class="pick-copy" id="pickCopy"></p><fieldset id="spreads" hidden><legend class="sr">Stese disponibili</legend></fieldset>
 <p id="deckReady"></p><div class="minor"><button id="begin">Inizia con il mio mazzo</button><button id="demo">Prova senza carte</button></div></section>
 <section id="progress" hidden aria-labelledby="spreadTitle"><h3 id="spreadTitle"></h3><ol id="positions" class="spread-board" role="list" aria-label="Posizioni della stesa"></ol><p id="guidance" tabindex="-1"></p><button class="secondary" id="restart">Torna alle stese</button></section>
 </div>
@@ -22,5 +61,5 @@
 <article id="reading" hidden><p id="number" class="eyebrow"></p><h2 id="name"></h2><p id="meaning"></p><p id="positionPrompt"></p><button id="confirmCard" hidden>Conferma questa carta</button></article></div>
 </section>
 <section id="summary" class="info" hidden aria-labelledby="summaryTitle"><p class="eyebrow">LETTURA COMPLETA</p><h2 id="summaryTitle" tabindex="-1"></h2><ol id="tableau" class="spread-board" role="list" aria-label="Disposizione della stesa completata"></ol><article id="synthesis" aria-labelledby="synthesisTitle" hidden><p class="eyebrow">LETTURA D’INSIEME</p><h3 id="synthesisTitle"></h3><p id="synthesisBody"></p><p id="synthesisClose"></p></article><h3 class="card-detail-title">Carta per carta</h3><ol id="summaryCards"></ol><button id="again">Scegli un’altra stesa</button></section>
-<footer class="info foot"><div class="minor"><button id="tryDemo">Prova una lettura senza carte</button><button id="clear" hidden>Elimina le carte salvate</button></div><p class="fine">Foto e associazioni non vengono inviate al server. Le associazioni restano in questo browser. Le letture sono simboliche, non predizioni.</p></footer>
-</main><script src="./readings.js"></script><script src="./tracker.js"></script><script src="./synthesis.js"></script><script src="./app.js?v=rituale1"></script></body></html>
+<footer class="info foot" id="sessionFoot" hidden><div class="minor"><button id="tryDemo">Prova una lettura senza carte</button><button id="clear" hidden>Elimina le carte salvate</button></div><p class="fine">Foto e associazioni restano in questo browser: non vengono inviate al server. Le letture sono simboliche, non predizioni.</p></footer>
+</main><script src="./readings.js"></script><script src="./tracker.js"></script><script src="./synthesis.js"></script><script src="./aura-data.js?v=atlante1"></script><script src="./app.js?v=atlante1"></script></body></html>
