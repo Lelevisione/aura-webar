@@ -1,0 +1,1 @@
+"use strict";importScripts("./tracker.js");let deck={};self.onmessage=({data:e})=>{if(e.type==="deck"){deck=e.deck;return}if(e.type!=="frame")return;const{token:t,w:r,h:s,pixels:c}=e,k=Tracker.features(Tracker.gray(new Uint8ClampedArray(c)),r,s,360,[1,.79]);self.postMessage({token:t,result:Tracker.match(k,deck,r,s)})};
